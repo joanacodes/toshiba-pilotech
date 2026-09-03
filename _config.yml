@@ -5,7 +5,7 @@ company:
   name: Pilotech
   phone: "01 85 44 12 53"
   phone_href: "tel:0185441253"
-  email: "info@pilotech.eu"
+  email: "info.pilotech@gmail.com"
   reviews_short: "5/5"
   reviews_count: "82 avis Google"
   address_line1: "Île-de-France"
@@ -16,7 +16,7 @@ forms:
   #  Tous les formulaires du site (accueil, contact, à propos,
   #  newsletter) envoient à cette adresse.
   # ============================================================
-  destinataire: "info@pilotech.eu"
+  destinataire: "info.pilotech@gmail.com"
 
   # FormSubmit : aucun compte requis.
   # Au tout premier envoi, FormSubmit adresse un e-mail de confirmation
