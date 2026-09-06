@@ -1,8 +1,7 @@
 <header id="header" class="sticky top-0 z-50 flex w-full shadow-sm bg-white relative">
-  <div class="hidden lg:flex w-64 shrink-0 items-center justify-center bg-white border-r">
-    <a href="{{ '/' | relative_url }}" class="text-2xl font-bold flex items-center space-x-2">
-      <i class="fa-solid fa-snowflake text-primary text-2xl"></i>
-      <span class="text-gray-900 tracking-tight">Pilotech</span>
+  <div class="hidden lg:flex w-64 shrink-0 items-center justify-center bg-white border-r p-3">
+    <a href="{{ '/' | relative_url }}" class="flex items-center justify-center">
+      <img src="{{ '/assets/img/pilotech-logo.png' | relative_url }}" alt="Pilotech Climatisation - Installateur agréé Toshiba" class="h-14 w-auto object-contain">
     </a>
   </div>
   <div class="flex-1 flex flex-col border-l border-gray-100">
@@ -20,8 +19,8 @@
       </div>
     </div>
     <div class="flex justify-between items-center px-4 lg:px-8 py-3 lg:py-3 gap-3">
-        <a href="{{ '/' | relative_url }}" class="lg:hidden text-xl font-bold flex items-center gap-2 shrink-0">
-          <i class="fa-solid fa-snowflake text-primary"></i><span class="text-gray-900">Pilotech</span></a>
+        <a href="{{ '/' | relative_url }}" class="lg:hidden flex items-center gap-2 shrink-0">
+          <img src="{{ '/assets/img/pilotech-logo.png' | relative_url }}" alt="Pilotech Climatisation - Installateur agréé Toshiba" class="h-10 w-auto object-contain"></a>
       <nav class="hidden lg:flex items-center space-x-8 font-semibold text-gray-700 text-sm">
         {% for item in site.nav %}
           {% if item.url == '/gammes-toshiba/' %}
