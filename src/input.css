@@ -11,3 +11,117 @@ body { font-family: 'Inter', sans-serif; }
   background-image: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.65)), var(--hero-img, url('/assets/img/hero-default.jpg'));
   background-size: cover; background-position: center;
 }
+
+/* ============================================================
+   Composants personnalisés (hors utilitaires Tailwind).
+   IMPORTANT : ne jamais éditer assets/css/style.css à la main,
+   il est régénéré par `npm run css` à partir de ce fichier.
+   ============================================================ */
+
+/* Vidéos YouTube : ratio 16/9 fluide, s'adapte à la largeur de l'écran */
+.video-embed { position: relative; width: 100%; padding-top: 56.25%; }
+.video-embed > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+@supports (aspect-ratio: 16/9) {
+  .video-embed { padding-top: 0; aspect-ratio: 16/9; }
+  .video-embed > iframe { position: static; }
+}
+
+/* ---- Menu déroulant desktop ---- */
+.dropdown-panel {
+  opacity: 0; visibility: hidden; transform: translateY(-10px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+  pointer-events: none;
+}
+[data-dropdown]:hover .dropdown-panel,
+[data-dropdown]:focus-within .dropdown-panel,
+[data-dropdown].is-open .dropdown-panel {
+  opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+}
+/* zone tampon : le curseur peut descendre du lien vers le panneau sans le fermer */
+[data-dropdown] { position: static; }
+[data-dropdown] > a { position: relative; }
+[data-dropdown] > a::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+[data-dropdown]:hover [data-dropdown-caret],
+[data-dropdown].is-open [data-dropdown-caret] { transform: rotate(180deg); }
+
+/* ---- Apparition en fondu montant ---- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+  [data-reveal].is-visible[data-reveal-delay="1"] { transition-delay: .08s; }
+  [data-reveal].is-visible[data-reveal-delay="2"] { transition-delay: .16s; }
+  [data-reveal].is-visible[data-reveal-delay="3"] { transition-delay: .24s; }
+}
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; } }
+
+/* FAQ / accordéons <details> */
+details summary::-webkit-details-marker { display: none; }
+
+/* ---- Frise d'étapes : le trait et les pastilles se colorent au défilement ---- */
+.timeline { position: relative; }
+/* Frise verticale (accueil) */
+.timeline:not(.timeline-h)::before { content: ""; position: absolute; top: 0; bottom: 0; left: 27px; width: 2px; background: #e5e7eb; }
+.timeline:not(.timeline-h)::after {
+  content: ""; position: absolute; top: 0; left: 27px; width: 2px; background: #284166;
+  height: var(--timeline-progress, 0%); transition: height .45s cubic-bezier(.16,1,.3,1);
+}
+/* Frise horizontale (pages services) */
+.timeline-h::before { content: ""; position: absolute; top: 24px; left: 0; right: 0; height: 2px; background: #e5e7eb; }
+.timeline-h::after {
+  content: ""; position: absolute; top: 24px; left: 0; height: 2px; background: #284166;
+  width: var(--timeline-progress, 0%); transition: width .45s cubic-bezier(.16,1,.3,1);
+}
+@media (max-width: 639px) { .timeline-h::before, .timeline-h::after { display: none; } }
+/* Pastilles : grises par défaut, colorées une fois atteintes */
+.timeline-dot { border-color: #e5e7eb; background: #fff; transition: border-color .35s ease, box-shadow .35s ease; }
+.timeline-num { color: #9ca3af; transition: color .35s ease; }
+.timeline-step.is-active .timeline-dot { border-color: #284166; box-shadow: 0 0 0 4px rgb(40 65 102 / .08); }
+.timeline-step.is-active .timeline-num { color: #284166; }
+@media (prefers-reduced-motion: reduce) {
+  .timeline::after { transition: none; }
+  .timeline-dot, .timeline-num { transition: none; }
+}
+
+/* ---- Carrousel d'avis : 2 cartes visibles ---- */
+.reviews { position: relative; overflow: hidden; padding: 0 .75rem 1.75rem; margin: 0 -.75rem; }
+.reviews-track { display: flex; transition: transform .6s cubic-bezier(.16,1,.3,1); will-change: transform; }
+.reviews-slide { flex-grow: 0; flex-shrink: 0; min-width: 0; box-sizing: border-box; }
+.reviews-slide > div { width: 100%; }
+.reviews-dot { width: 12px; height: 12px; border-radius: 9999px; background: #d1d5db; transition: background .3s ease; }
+.reviews-dot[aria-current="true"] { background: #1A1A1A; }
+@media (prefers-reduced-motion: reduce) { .reviews-track { transition: none; } }
+/* Si le JS ne s'exécute pas, le carrousel reste lisible (pas d'empilement infini) */
+.reviews:not([data-reviews-ready]) .reviews-track { flex-wrap: nowrap; }
+.reviews:not([data-reviews-ready]) .reviews-slide:nth-child(n+3) { display: none; }
+
+/* Barre de défilement masquée pour les onglets produits */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* En-tête collant */
+#header { position: -webkit-sticky; position: sticky; top: 0; z-index: 50; }
+
+/* Carrousel « autres gammes » : barre de défilement masquée */
+[data-carousel] { scrollbar-width: none; -ms-overflow-style: none; }
+[data-carousel]::-webkit-scrollbar { display: none; height: 0; width: 0; }
+
+/* Icônes Font Awesome (rendu SVG) : alignement et taille */
+i[data-fa-i2svg] { display: inline-flex; align-items: center; line-height: 1; }
+i[data-fa-i2svg] > svg { height: 1em; width: 1em; }
+
+/* Onglets produit : état inactif */
+.tab-inactive { color: #6B7280; border-bottom: 2px solid transparent; }
+.tab-inactive:hover { color: #1A1A1A; }
+
+/* Typographie des articles de blog */
+.prose { max-width: 65ch; color: #374151; }
+.prose p { margin-top: 1.25em; margin-bottom: 1.25em; line-height: 1.75; }
+.prose h2 { font-size: 1.5em; font-weight: 700; margin-top: 2em; margin-bottom: 1em; color: #111827; }
+.prose h3 { font-size: 1.25em; font-weight: 600; margin-top: 1.6em; margin-bottom: .6em; color: #111827; }
+.prose ul { list-style: disc; padding-left: 1.6em; margin: 1.25em 0; }
+.prose li { margin: .5em 0; }
+.prose a { color: #284166; text-decoration: underline; }
+.prose-lg { font-size: 1.125rem; line-height: 1.7778; }
