@@ -16,7 +16,7 @@ forms:
   #  Tous les formulaires du site (accueil, contact, à propos,
   #  newsletter) envoient à cette adresse.
   # ============================================================
-  destinataire: "info.pilotech@gmail.com"
+  destinataire: "fabrice.pilotech@gmail.com"
 
   # FormSubmit : aucun compte requis.
   # Au tout premier envoi, FormSubmit adresse un e-mail de confirmation
