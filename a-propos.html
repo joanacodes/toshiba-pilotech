@@ -320,7 +320,7 @@ image: "/assets/img/toshiba/gainable-standard-photo-2-slideshow.jpg"
                 <div class="bg-[#1C1C1C] p-10 rounded-lg text-white">
                     <h3 class="text-3xl font-bold mb-4">Posez Votre Question !</h3>
                     <p class="text-gray-400 mb-8 text-sm">Remplissez le formulaire pour une assistance rapide et un support expert.</p>
-                    <form action="{{ site.forms.endpoint_base }}{{ site.forms.destinataire }}" method="POST" class="space-y-4">
+                    <form action="{{ site.forms.endpoint }}" method="POST" data-formulaire class="space-y-4">
               {% include form-fields.html subject="Demande — page À propos" %}
               {% include form-body.html id_prefix="ap" theme="onblack" %}
               <button type="submit" class="bg-primary hover:bg-primary-dark text-white font-medium py-3 px-8 rounded transition-colors mt-4 inline-block">

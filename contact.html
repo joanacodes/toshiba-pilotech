@@ -74,7 +74,7 @@ image: "/assets/img/toshiba/console-front.jpg"
     <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
       <h2 class="text-2xl font-bold mb-6">Votre demande</h2>
 
-      <form action="{{ site.forms.endpoint_base }}{{ site.forms.destinataire }}" method="POST" class="space-y-5">
+      <form action="{{ site.forms.endpoint }}" method="POST" data-formulaire class="space-y-5">
         {% include form-fields.html subject="Nouvelle demande de devis — page contact" %}
         {% include form-body.html id_prefix="ct" theme="light" %}
 

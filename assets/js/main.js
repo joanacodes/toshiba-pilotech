@@ -307,9 +307,56 @@
     });
   }
 
+  /* Formulaires : envoi en arrière-plan vers le service d'envoi Pilotech (Cloudflare Worker),
+     qui transmet la demande par e-mail. Sans JavaScript, envoi classique puis page /merci/. */
+  function initForms() {
+    var DELAI = 15000;
+    var ERREUR = "L'envoi n'a pas abouti. Réessayez dans un instant, ou appelez-nous au 01 85 44 12 53.";
+    function afficherErreur(form, texte) {
+      var boite = form.querySelector('[data-envoi-erreur]');
+      if (!boite) {
+        boite = document.createElement('p');
+        boite.setAttribute('data-envoi-erreur', '');
+        boite.setAttribute('role', 'alert');
+        boite.style.cssText = 'flex-basis:100%;margin-top:12px;padding:12px 14px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:14px;line-height:1.5;text-align:left';
+        form.appendChild(boite);
+      }
+      boite.textContent = texte;
+      boite.hidden = !texte;
+    }
+    document.querySelectorAll('form[data-formulaire]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        if (!window.fetch || !window.FormData) return;
+        e.preventDefault();
+        var bouton = form.querySelector('[type="submit"]');
+        var contenu = bouton ? bouton.innerHTML : '';
+        if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
+        afficherErreur(form, '');
+        var controle = window.AbortController ? new AbortController() : null;
+        var minuteur = setTimeout(function () { if (controle) controle.abort(); }, DELAI);
+        window.fetch(form.action, {
+          method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
+          signal: controle ? controle.signal : undefined
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (reponse) {
+            clearTimeout(minuteur);
+            if (!reponse || reponse.ok !== true) throw new Error((reponse && reponse.message) || 'Envoi refusé');
+            var suite = form.querySelector('input[name="_next"]');
+            window.location.href = suite ? suite.value : '/merci/';
+          })
+          .catch(function () {
+            clearTimeout(minuteur);
+            if (bouton) { bouton.disabled = false; bouton.innerHTML = contenu; }
+            afficherErreur(form, ERREUR);
+          });
+      });
+    });
+  }
+
   function init() {
     initGallery(); initCarousel(); initDropdown(); initDrawer(); initTabs();
-    initReveal(); initTimeline(); initReviews();
+    initReveal(); initTimeline(); initReviews(); initForms();
   }
   if (document.readyState !== 'loading') init();
   else document.addEventListener('DOMContentLoaded', init);
